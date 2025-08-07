@@ -2,7 +2,7 @@
 
 **Introduction**
 
-Retail Sales Forecast employs advanced machine learning techniques, prioritizing careful data preprocessing, feature enhancement, and comprehensive algorithm assessment and selection. The streamlined Streamlit application integrates Exploratory Data Analysis (EDA) to find trends, patterns, and data insights. It offers users interactive tools to explore top-performing stores and departments, conduct insightful feature comparisons, and obtain personalized sales forecasts. With a commitment to delivering actionable insights, the project aims to optimize decision-making processes within the dynamic retail landscape.
+Forecasted monthly retail sales using regression-based models; visualized performance trends, anomalies, and category-wise breakdown in Power BI. This project employs advanced machine learning techniques with a focus on thorough data preprocessing, feature engineering, and rigorous model evaluation. A streamlined Streamlit application integrates Exploratory Data Analysis (EDA) to uncover trends and generate personalized forecasts. The dashboard empowers users to explore top-performing stores and departments, analyze feature impacts, and make data-driven decisions within the dynamic retail environment.
 
 <br />
 
@@ -64,51 +64,42 @@ To use this project, follow these steps:
 
 **Data Preprocessing:**
 
-- **Data Understanding**: The dataset comprises store, sales, and features data, offering details on store attributes like name, department, date, type, size, weekly sales, and environmental factors such as holiday status, temperature, fuel price, multiple markdowns, CPI, and unemployment. The primary focus is on predicting weekly sales, serving as the target variable for our modeling endeavors. This initial exploration forms the basis for subsequent data preprocessing and model development.
+- **Data Understanding**: The dataset includes store, sales, and feature data with attributes like store ID, department, date, type, size, weekly sales, holidays, temperature, fuel price, markdowns, CPI, and unemployment. The goal is to predict weekly sales, used as the target variable.
 
-- **Encoding and Data Type Conversion**: The process involves preparing categorical features for modeling by transforming them into numerical representations, considering their inherent nature and relationship with the target variable. Simultaneously, data types are converted to align with the modeling process requirements, ensuring seamless integration and compatibility. This step facilitates the effective utilization of categorical information in the subsequent stages of the project.
+- **Encoding and Type Conversion**: Categorical features are converted to numerical form, ensuring compatibility with machine learning models. Data types are standardized for efficient processing.
 
-- **Handling Null Values**: Notably, the 'MarkDown' columns present a challenge with over 50% null values, while other columns exhibit minimal null values. To address this, we employ machine learning models to predict and impute the missing values, ensuring a more complete and robust dataset for subsequent analysis and modeling. This strategic approach allows us to mitigate the impact of missing data on the overall quality of our dataset.
+- **Handling Null Values**: MarkDown columns contain over 50% missing values. We apply machine learning-based imputation techniques to fill these values, improving data quality for downstream modeling.
 
-- **Feature Improvement**: Emphasizing enhanced modeling effectiveness, we concentrate on refining the dataset. This involves creating new features to extract deeper insights and enhance overall dataset efficiency. Evaluation, conducted through `Seaborn's Heatmap`, reveals that aside from Size and Type with correlation values of 0.21 and 0.17 (absolute value) respectively, no other columns exhibit a strong correlation with weekly sales. This underscores the need for a strategic feature enhancement to bolster the predictive power of our model.
-
+- **Feature Engineering**: Additional features are created to enhance predictive performance. Correlation analysis indicates that features like Size and Type show some correlation with sales, prompting further enhancement efforts.
 
 **Machine Learning Regression Model**:
 
-- **Multiple Models**: Recognizing the challenge posed by over 50% null values in the 'MarkDown' columns, we adopt a comprehensive approach. Two separate machine learning models are trained to predict weekly sales – one leveraging the 'MarkDown' features and another excluding them. This dual-model methodology enables a thorough examination of the influence of 'MarkDown' columns on predictive accuracy, shedding light on the optimal approach for incorporating this information into the modeling process.
+- **Multiple Models**: Two models are trained — one with MarkDown features and one without — to assess their impact on performance.
 
-- **Algorithm Assessment**: In the realm of regression, our primary objective is to predict the continuous variable of weekly sales. Our journey begins by splitting the dataset into training and testing subsets. We systematically apply various algorithms, evaluating them based on training and testing accuracy using the R2 (R-squared) metric, which signifies the coefficient of determination. This process allows us to identify the most suitable base algorithm tailored to our specific data.
+- **Algorithm Assessment**: Several regression algorithms are evaluated using R-squared metrics. Data is split into training and testing sets to evaluate accuracy and overfitting.
 
-- **Algorithm Selection**: After a thorough evaluation, two contenders, the Extra Trees Regressor and Random Forest Regressor, demonstrate commendable testing accuracy. Upon checking for any overfitting issues in both training and testing, both models exhibit strong performance without overfitting concerns. I choose the Random Forest Regressor for its ability to strike a balance between interpretability and accuracy, ensuring robust performance on unseen data.
+- **Algorithm Selection**: Extra Trees Regressor and Random Forest Regressor perform well. Random Forest is selected due to its high accuracy and balanced interpretability.
 
-- **Model Accuracy and Metrics**: Upon optimizing parameters, model1 and model2 exhibit impressive accuracies of 97.4% and 97.7%, respectively. Opting for model1 (with MarkDowns) ensures robust predictions for unseen data. Additional evaluation includes key metrics like mean absolute error, mean squared error, root mean squared error, and the coefficient of determination (R-squared), offering a comprehensive assessment of the model's performance and reliability.
+- **Model Accuracy**: Final models achieve 97.4% and 97.7% accuracy. Model evaluation includes MAE, MSE, RMSE, and R-squared metrics.
 
-- **Model Persistence**: We conclude this phase by saving our well-trained model to a pickle file. This strategic move enables us to effortlessly load the model whenever needed, streamlining the process of making predictions on weekly sales in future applications.
-
+- **Model Persistence**: The trained model is saved as a pickle file for future predictions.
 
 **Exploratory Data Analysis (EDA) - Streamlit Application:**
 
-**Migrating to SQL**: 
-- Following the weekly sales predictions, the data is migrated to a PostgreSQL database. Leveraging PostgreSQL as a Relational Database Management System allows us to store structured data in a tabular format. 
-- Utilizing SQL queries, we seamlessly access the required data from the database, facilitating efficient retrieval and analysis of pertinent information.
+**SQL Integration**: 
+- After sales predictions, data is migrated to PostgreSQL for storage and querying. SQL is used for efficient retrieval and analysis.
 
 **Top Sales**: 
-- Explore the Top Stores option to discover the top 10 stores based on weekly sales, with the flexibility to select a specific date and either an overall or department-specific view. 
-- Additionally, the Top Departments option reveals the top 10 departments by weekly sales, allowing users to customize their analysis by choosing a date and either an overall or store-specific perspective. 
-- These features offer a dynamic way to gain insights into the highest-performing stores and departments under various criteria.
+- Identify top 10 stores and departments based on weekly sales, filterable by date and scope (overall/store-specific).
 
 **Comparison**: 
-- Gain a detailed understanding of weekly sales dynamics by analyzing the influence of key features such as type, size, holiday, temperature, fuel price, CPI, unemployment, and multiple markdowns. 
-- This section allows users to assess feature impact through comparisons of current and previous weeks, exploration of top and bottom-performing stores, and manual evaluations of two distinct stores with departments. 
-- These comparisons provide a comprehensive view of how different factors contribute to store sales, offering valuable insights into performance trends and patterns.
+- Analyze key features like store type, size, temperature, CPI, fuel price, and unemployment in relation to sales trends.
 
 **Features**: 
-- Embark on a detailed analysis to understand how the different ranges of features affect weekly sales. Explore the impact of various feature ranges on sales, considering both date-wise and store-wise perspectives. 
-- This examination covers features such as type, size, holiday, temperature, fuel price, CPI, unemployment, and multiple markdowns. The comprehensive study ensures a thorough grasp of how each feature uniquely influences the data, offering valuable insights into sales patterns.
+- Understand how different feature ranges influence weekly sales through interactive visualizations.
 
 **Prediction**: 
-- Users provide input parameters such as date, store, department, holiday, temperature, fuel price, CPI, unemployment, and multiple markdowns. Leveraging the pre-trained Random Forest Regressor model stored in a pickle file, the system predicts weekly sales based on the user's input. 
-- Users can experiment with various combinations of input values, allowing our machine learning regression model to dynamically forecast weekly sales tailored to the provided data parameters. This interactive feature enhances user engagement and facilitates personalized predictions.
+- Input fields for date, store, department, holiday, and environmental factors are used to generate sales forecasts using the trained model.
 
 <br />
 
@@ -126,8 +117,8 @@ This project is licensed under the MIT License. Please review the LICENSE file f
 
 **Contact**
 
-📧 Email: gopiashokankiot@gmail.com 
+📧 Email: akhileshvajrala@gmail.com
 
-🌐 LinkedIn: [linkedin.com/in/gopiashokan](https://www.linkedin.com/in/gopiashokan)
+🌐 LinkedIn: [linkedin.com/in/vajrala-akhilesh-0b4610249](https://www.linkedin.com/in/vajrala-akhilesh-0b4610249)
 
 For any further questions or inquiries, feel free to reach out. We are happy to assist you with any queries.
